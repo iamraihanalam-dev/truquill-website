@@ -499,12 +499,16 @@ def build_book():
 <button class="btn btn-primary" type="submit" style="width:100%">Book My Consultation {icon("arrow")}</button>
 <p class="muted small" style="margin:14px 0 0">When you press the button, your email app opens with this request ready to send to <a href="mailto:{C['email']}">{C['email']}</a>. This form does not store your information on our website. See our <a href="privacy.html">Privacy Policy</a>.</p>
 <div class="form-done" id="form-done" hidden>
-<div class="icon">{icon("mail")}</div>
-<h3>Almost done: press Send in your email app</h3>
-<p>Your email app should now be open with your request ready. Your booking is complete once you send that email. We will confirm a time within one business day.</p>
-<p>Email app did not open? Copy the message below and send it to <a href="mailto:{C['email']}">{C['email']}</a>.</p>
+<div class="done-head">{icon("calendar")}<h2>You are almost scheduled!</h2></div>
+<p class="muted center">Your email app has opened with your request. Press <strong>Send</strong> to confirm, and we will reply with a calendar invitation within 1 business day.</p>
+<div class="done-card"><h3>Free Discovery Session</h3>
+<p>{icon("box")}<strong>{C['legal_short']}</strong></p>
+<p>{icon("calendar")}<strong id="done-when">-</strong></p>
+<p>{icon("clock")}<strong id="done-tz">-</strong></p>
+<p>{icon("chat")}<strong>Video call · 30 minutes</strong></p></div>
+<details class="small"><summary>Email app did not open?</summary><p>Copy this message and send it to <a href="mailto:{C['email']}">{C['email']}</a>.</p>
 <textarea id="form-copy" rows="8" readonly></textarea>
-<button class="btn btn-ghost btn-sm" type="button" id="copy-btn">Copy message</button>
+<button class="btn btn-ghost btn-sm" type="button" id="copy-btn">Copy message</button></details>
 </div>
 </form>
 <aside>

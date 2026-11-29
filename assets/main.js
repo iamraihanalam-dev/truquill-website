@@ -66,7 +66,12 @@
         '\n\nAbout the project:\n' + v('message') + '\n';
       var subject = 'Consultation request: ' + v('name');
       document.getElementById('form-copy').value = text;
+      document.getElementById('done-when').textContent = (form.elements.date.value || 'Date to be confirmed') + (form.elements.time.value ? ' · ' + form.elements.time.value : '');
+      document.getElementById('done-tz').textContent = v('tz');
+      var kids = form.children;
+      for (var k = 0; k < kids.length; k++) if (kids[k].id !== 'form-done') kids[k].style.display = 'none';
       document.getElementById('form-done').hidden = false;
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
       window.location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
     });
     var copy = document.getElementById('copy-btn');
