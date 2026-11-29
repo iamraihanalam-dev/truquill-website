@@ -498,7 +498,7 @@ def build_book():
 </div>
 <div class="form-row">
 <label>Preferred time<select name="time"><option value="">Any time</option>{opts(["Morning", "Afternoon", "Evening"])}</select></label>
-<label>Your time zone<input name="tz" id="tz-field" placeholder="e.g. America/Chicago"></label>
+<label>Time zone<input name="tz" id="tz-field" value="Central Time (Harrisonville, MO)"></label>
 </div>
 <label>Tell us about your project *<textarea name="message" rows="5" required placeholder="What do you want to build, who will use it, and any deadline?"></textarea></label>
 <p class="form-error" id="form-error" role="alert" hidden>Please fill in the required fields marked with *.</p>

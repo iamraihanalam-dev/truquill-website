@@ -47,7 +47,6 @@
   var form = document.getElementById('book-form');
   if (form) {
     var tz = document.getElementById('tz-field');
-    try { if (tz && !tz.value) tz.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var ok = true, fields = form.querySelectorAll('[required]');
