@@ -50,6 +50,8 @@ ICON = {
     "up": '<path d="m18 15-6-6-6 6"/>',
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
     "moon": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    "sparkle": '<path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12z" transform="translate(4 0) scale(.85)"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+    "calendar": '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>',
     "menu": '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
 }
 
@@ -136,6 +138,7 @@ def page(filename, title, description, body, active=None):
 <script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 {header(active or filename)}
 <main>
 {body}
@@ -249,33 +252,34 @@ def build_home():
         f'<div class="muted small">{t}</div></div></div>'
         for (n, c, p, t), b in zip(preview, best))
     body = f"""
-<section class="hero"><div class="container">
-<span class="pill"><span class="dot"></span>Software studio · Registered in {C['state']}, USA</span>
+<nav class="section-dots" aria-label="Page sections"><a href="#top" data-label="Home" aria-label="Home"></a><a href="#problems" data-label="The problem" aria-label="The problem"></a><a href="#services" data-label="What we build" aria-label="What we build"></a><a href="#process" data-label="How it works" aria-label="How it works"></a><a href="#why" data-label="Why Truquill" aria-label="Why Truquill"></a><a href="#pricing" data-label="Pricing" aria-label="Pricing"></a><a href="#faq" data-label="FAQ" aria-label="FAQ"></a><a href="#get-started" data-label="Get started" aria-label="Get started"></a></nav>
+<section class="hero" id="top"><div class="container">
+<span class="pill">{icon("sparkle")}Software studio · Registered in {C['state']}, USA</span>
 <h1>Software products, <span class="hl">built to ship</span> and built to last.</h1>
 <p class="lead">{C['legal_short']} designs, builds and maintains SaaS applications, web apps and business websites for founders and small businesses. Clear scope, fixed written quotes and support after launch.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="contact.html">Start a Project {icon("arrow")}</a><a class="btn btn-ghost" href="services.html">See What We Build</a></div>
 <p class="hero-note">Written quote before any payment · Secure payments through Stripe · Support after launch</p>
 </div></section>
 
-<section class="section-soft"><div class="container">
+<section id="problems" class="section-soft"><div class="container">
 <div class="section-head"><h2>Good ideas often <span class="hl">stall in the build.</span></h2><p>If you have tried to get software built before, some of this may sound familiar.</p></div>
 <div class="grid g2" style="max-width:860px;margin:0 auto">{prob_html}</div>
 <div class="callout">The idea is rarely the problem. The build process is. That is what we fix.</div>
 </div></section>
 
-<section><div class="container">
+<section id="services"><div class="container">
 <div class="section-head"><h2>What we <span class="hl">build</span></h2><p>From a first version to a product that runs every day, we cover the whole software life cycle.</p></div>
 <div class="grid g3">{svc_html}</div>
 <div class="center mt-32"><a class="btn btn-primary" href="services.html">Explore Services {icon("arrow")}</a></div>
 </div></section>
 
-<section class="section-soft"><div class="container">
+<section id="process" class="section-soft"><div class="container">
 <div class="section-head"><h2>From first call to <span class="hl">live software</span> in 4 steps</h2></div>
 <div class="steps">{steps_html}</div>
 <div class="center mt-32"><a class="btn btn-primary" href="{CALL}">Book a Free Discovery Call {icon("arrow")}</a></div>
 </div></section>
 
-<section><div class="container">
+<section id="why"><div class="container">
 <div class="section-head"><h2>Why work with <span class="hl">Truquill</span></h2><p>Practical software, honest communication and code you own.</p></div>
 <div class="grid g3">{why_html}</div>
 <div class="audience">
@@ -284,23 +288,23 @@ def build_home():
 </div>
 </div></section>
 
-<section class="section-soft"><div class="container">
+<section id="pricing" class="section-soft"><div class="container">
 <div class="section-head"><h2>Clear pricing, <span class="hl">agreed before we start.</span></h2><p>Every project is quoted in writing in USD. You approve the scope and pay a deposit before any work begins.</p></div>
 <div class="grid g3">{price_html}</div>
 <div class="center mt-32"><a class="btn btn-ghost" href="pricing.html">View Full Pricing</a> <a class="btn btn-primary" href="contact.html">Start a Project {icon("arrow")}</a></div>
 </div></section>
 
-<section><div class="narrow">
+<section id="faq"><div class="narrow">
 <div class="section-head"><h2>Questions we hear <span class="hl">before every project</span></h2></div>
 {faq(HOME_FAQ)}
 <div class="center mt-32"><a class="btn btn-ghost" href="faq.html">View All FAQs</a></div>
 </div></section>
 
-<section class="section-soft"><div class="container cta-split">
-<div><span class="eyebrow">Free discovery call</span><h2>Have a software idea? Let us scope it.</h2>
+<section id="get-started" class="section-soft"><div class="container cta-split">
+<div><span class="pill pill-brand">{icon("sparkle")}Free 30-minute discovery call</span><h2>Have a software idea? Let us scope it.</h2>
 <p class="muted">Tell us what you want to build. We will reply within one business day and, after a short call, send a written scope and fixed quote.</p>
 <ul><li>No obligation</li><li>Written quote after the call</li><li>Your idea stays confidential</li></ul></div>
-<div class="card"><div class="icon">{icon("mail")}</div><h3>Free 30-minute discovery call</h3><p>Email us a few lines about your project and we will suggest a time.</p>
+<div class="card cta-card"><div class="icon icon-lg">{icon("calendar")}</div><h3>Free Discovery Session</h3><p>30 minutes by video call · No obligation</p><p class="small" style="margin-top:8px">Email us a few lines about your project and we will suggest a time.</p>
 <a class="btn btn-primary" style="margin-top:18px;width:100%" href="{CALL}">Request a Call {icon("arrow")}</a>
 <p class="small" style="margin-top:12px">Or write to <a href="mailto:{C['email']}">{C['email']}</a></p></div>
 </div></section>"""
