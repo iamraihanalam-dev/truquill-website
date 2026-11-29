@@ -65,21 +65,24 @@
         '\nPreferred date: ' + v('date') + '\nPreferred time: ' + v('time') + '\nTime zone: ' + v('tz') +
         '\n\nAbout the project:\n' + v('message') + '\n';
       var subject = 'Consultation request: ' + v('name');
-      document.getElementById('form-copy').value = text;
-      document.getElementById('done-when').textContent = (form.elements.date.value || 'Date to be confirmed') + (form.elements.time.value ? ' · ' + form.elements.time.value : '');
-      document.getElementById('done-tz').textContent = v('tz');
-      var kids = form.children;
-      for (var k = 0; k < kids.length; k++) if (kids[k].id !== 'form-done') kids[k].style.display = 'none';
-      document.getElementById('form-done').hidden = false;
-      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-    });
-    var copy = document.getElementById('copy-btn');
-    if (copy) copy.addEventListener('click', function () {
-      var t = document.getElementById('form-copy');
-      t.select();
-      try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); }
-      copy.textContent = 'Copied';
+      var btn = form.querySelector('button[type=submit]'), err = document.getElementById('send-error');
+      btn.disabled = true; btn.style.opacity = '.6'; err.hidden = true;
+      fetch('https://formsubmit.co/ajax/' + form.getAttribute('data-email'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: subject, _template: 'box', _captcha: 'false', name: v('name'), email: v('email'),
+          company: v('company'), service: v('service'), budget: v('budget'), date: v('date'), time: v('time'),
+          timezone: v('tz'), message: v('message'), _replyto: v('email') })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || String(d.success) !== 'true') throw new Error(d && d.message);
+        document.getElementById('done-when').textContent = (form.elements.date.value || 'Date to be confirmed') + (form.elements.time.value ? ' · ' + form.elements.time.value : '');
+        document.getElementById('done-tz').textContent = v('tz');
+        var kids = form.children;
+        for (var k = 0; k < kids.length; k++) if (kids[k].id !== 'form-done') kids[k].style.display = 'none';
+        document.getElementById('form-done').hidden = false;
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }).catch(function () {
+        err.hidden = false; btn.disabled = false; btn.style.opacity = '';
+      });
     });
   }
   var year = document.querySelectorAll('[data-year]');
