@@ -284,7 +284,7 @@ def build_home():
     body = f"""
 <nav class="section-dots" aria-label="Page sections"><a href="#top" data-label="Home" aria-label="Home"></a><a href="#problems" data-label="The problem" aria-label="The problem"></a><a href="#services" data-label="What we build" aria-label="What we build"></a><a href="#process" data-label="How it works" aria-label="How it works"></a><a href="#why" data-label="Why Truquill" aria-label="Why Truquill"></a><a href="#pricing" data-label="Pricing" aria-label="Pricing"></a><a href="#faq" data-label="FAQ" aria-label="FAQ"></a><a href="#get-started" data-label="Get started" aria-label="Get started"></a></nav>
 <section class="hero" id="top"><div class="container">
-<span class="pill">{icon("sparkle")}Software studio · Registered in {C['state']}, USA</span>
+<span class="pill pill-hero">{icon("sparkle")}SaaS and web software for founders and businesses</span>
 <h1>Software products, <span class="hl">built to ship</span> and built to last.</h1>
 <p class="lead">{C['legal_short']} designs, builds and maintains SaaS applications, web apps and business websites for founders and small businesses. Clear scope, fixed written quotes and support after launch.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="contact.html">Start a Project {icon("arrow")}</a><a class="btn btn-ghost" href="services.html">See What We Build</a></div>
