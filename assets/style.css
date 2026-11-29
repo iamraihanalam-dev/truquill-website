@@ -342,3 +342,13 @@ section[id] { scroll-margin-top: 90px; }
   border-color: color-mix(in srgb, var(--brand) 18%, var(--line)); padding: 8px 18px;
 }
 @media (max-width: 640px) { .pill-hero { letter-spacing: .08em; font-size: .66rem; } }
+
+/* Hero gradient headline + larger buttons */
+.grad {
+  background: linear-gradient(95deg, #22c3b3 0%, #0e9488 45%, #0a5d6b 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+html[data-theme="dark"] .grad { background-image: linear-gradient(95deg, #67e8f9 0%, #5eead4 45%, #2dd4bf 100%); }
+.btn-lg { padding: 14px 26px; font-size: 1rem; border-radius: 14px; }
+.btn-lg svg { width: 18px; height: 18px; }

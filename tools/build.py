@@ -53,6 +53,7 @@ ICON = {
     "moon": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     "sparkle": '<path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12z" transform="translate(4 0) scale(.85)"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
     "calendar": '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>',
+    "eye": '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
     "menu": '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
 }
 
@@ -285,9 +286,9 @@ def build_home():
 <nav class="section-dots" aria-label="Page sections"><a href="#top" data-label="Home" aria-label="Home"></a><a href="#problems" data-label="The problem" aria-label="The problem"></a><a href="#services" data-label="What we build" aria-label="What we build"></a><a href="#process" data-label="How it works" aria-label="How it works"></a><a href="#why" data-label="Why Truquill" aria-label="Why Truquill"></a><a href="#pricing" data-label="Pricing" aria-label="Pricing"></a><a href="#faq" data-label="FAQ" aria-label="FAQ"></a><a href="#get-started" data-label="Get started" aria-label="Get started"></a></nav>
 <section class="hero" id="top"><div class="container">
 <span class="pill pill-hero">{icon("sparkle")}SaaS and web software for founders and businesses</span>
-<h1>Software products, <span class="hl">built to ship</span> and built to last.</h1>
+<h1>Software products,<br><span class="grad">built to ship and built to last.</span></h1>
 <p class="lead">{C['legal_short']} designs, builds and maintains SaaS applications, web apps and business websites for founders and small businesses. Clear scope, fixed written quotes and support after launch.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="contact.html">Start a Project {icon("arrow")}</a><a class="btn btn-ghost" href="services.html">See What We Build</a></div>
+<div class="hero-actions"><a class="btn btn-primary btn-lg" href="book.html">{icon("calendar")}Book a Consultation</a><a class="btn btn-ghost btn-lg" href="services.html">{icon("eye")}See What We Build</a></div>
 <p class="hero-note">Written quote before any payment · Secure payments through Stripe · Support after launch</p>
 </div></section>
 
