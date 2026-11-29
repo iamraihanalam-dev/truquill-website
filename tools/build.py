@@ -4,6 +4,7 @@
 Edit the COMPANY block or page content below, then run:  python3 build.py
 """
 import os
+import re
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -120,6 +121,28 @@ def footer():
 <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">{icon("up")}</button>"""
 
 
+def clean_url(filename):
+    """index.html -> /, about.html -> /about/"""
+    return "/" if filename == "index.html" else "/" + filename[:-5] + "/"
+
+
+def clean_links(html):
+    """Rewrite relative page and asset links to clean absolute URLs."""
+    html = re.sub(r'(href|src)="assets/', r'\1="/assets/', html)
+    return re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"',
+                  lambda m: f'href="{clean_url(m.group(1) + ".html")}{m.group(2) or ""}"', html)
+
+
+def redirect_stub(filename):
+    """Keep old .html links working by forwarding them to the clean URL."""
+    target = clean_url(filename)
+    with open(os.path.join(OUT, filename), "w", encoding="utf-8") as f:
+        f.write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title>'
+                f'<link rel="canonical" href="{C["domain"]}{target}"><meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0; url={target}"><script>location.replace("{target}"+location.hash)</script>'
+                f'</head><body><a href="{target}">Continue</a></body></html>\n')
+
+
 def page(filename, title, description, body, active=None):
     full_title = f"{title} | {C['name']}" if filename != "index.html" else f"{C['name']} | SaaS and Web Software Development"
     html = f"""<!DOCTYPE html>
@@ -129,7 +152,7 @@ def page(filename, title, description, body, active=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
 <meta name="description" content="{description}">
-<link rel="canonical" href="{C['domain']}/{'' if filename == 'index.html' else filename}">
+<link rel="canonical" href="{C['domain']}{clean_url(filename)}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
@@ -148,7 +171,14 @@ def page(filename, title, description, body, active=None):
 </body>
 </html>
 """
-    with open(os.path.join(OUT, filename), "w", encoding="utf-8") as f:
+    html = clean_links(html)
+    if filename in ("index.html", "404.html"):
+        path = os.path.join(OUT, filename)
+    else:
+        os.makedirs(os.path.join(OUT, filename[:-5]), exist_ok=True)
+        path = os.path.join(OUT, filename[:-5], "index.html")
+        redirect_stub(filename)
+    with open(path, "w", encoding="utf-8") as f:
         f.write(html)
 
 
@@ -680,7 +710,7 @@ def build_extras():
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {C['domain']}/sitemap.xml\n")
     pages = [h for h, _ in NAV] + ["book.html"] + [h for h, _ in LEGAL]
-    urls = "".join(f"<url><loc>{C['domain']}/{'' if h == 'index.html' else h}</loc></url>" for h in pages)
+    urls = "".join(f"<url><loc>{C['domain']}{clean_url(h)}</loc></url>" for h in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     page("404.html", "Page not found", "Page not found.",
