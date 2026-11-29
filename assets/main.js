@@ -44,6 +44,39 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+  var form = document.getElementById('book-form');
+  if (form) {
+    var tz = document.getElementById('tz-field');
+    try { if (tz && !tz.value) tz.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var ok = true, fields = form.querySelectorAll('[required]');
+      for (var i = 0; i < fields.length; i++) {
+        var bad = !fields[i].value.trim() || (fields[i].type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields[i].value.trim()));
+        fields[i].classList.toggle('invalid', bad);
+        if (bad) ok = false;
+      }
+      document.getElementById('form-error').hidden = ok;
+      if (!ok) return;
+      var v = function (n) { return (form.elements[n].value || '').trim() || '-'; };
+      var text = 'Hello Truquill team,\n\nI would like to book a free consultation.\n\n' +
+        'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nCompany: ' + v('company') +
+        '\nService: ' + v('service') + '\nBudget: ' + v('budget') +
+        '\nPreferred date: ' + v('date') + '\nPreferred time: ' + v('time') + '\nTime zone: ' + v('tz') +
+        '\n\nAbout the project:\n' + v('message') + '\n';
+      var subject = 'Consultation request: ' + v('name');
+      document.getElementById('form-copy').value = text;
+      document.getElementById('form-done').hidden = false;
+      window.location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+    });
+    var copy = document.getElementById('copy-btn');
+    if (copy) copy.addEventListener('click', function () {
+      var t = document.getElementById('form-copy');
+      t.select();
+      try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); }
+      copy.textContent = 'Copied';
+    });
+  }
   var year = document.querySelectorAll('[data-year]');
   for (var i = 0; i < year.length; i++) year[i].textContent = new Date().getFullYear();
 })();

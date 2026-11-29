@@ -23,7 +23,7 @@ COMPANY = {
 }
 C = COMPANY
 MAIL = f"mailto:{C['email']}?subject=Project%20inquiry"
-CALL = f"mailto:{C['email']}?subject=Discovery%20call%20request"
+CALL = "book.html"
 
 # ---------------------------------------------------------------- icons
 ICON = {
@@ -92,7 +92,7 @@ def header(active):
 <ul class="nav-links" id="nav-links">{items}</ul>
 <div class="nav-actions">
 <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">{icon("moon", "theme-light-icon")}{icon("sun", "theme-dark-icon")}</button>
-<a class="btn btn-primary btn-sm nav-cta" href="contact.html">Start a Project {icon("arrow")}</a>
+<a class="btn btn-primary btn-sm nav-cta" href="book.html">Book a Consultation {icon("arrow")}</a>
 <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">{icon("menu")}</button>
 </div></nav></div></header>"""
 
@@ -304,8 +304,8 @@ def build_home():
 <div><span class="pill pill-brand">{icon("sparkle")}Free 30-minute discovery call</span><h2>Have a software idea? Let us scope it.</h2>
 <p class="muted">Tell us what you want to build. We will reply within one business day and, after a short call, send a written scope and fixed quote.</p>
 <ul><li>No obligation</li><li>Written quote after the call</li><li>Your idea stays confidential</li></ul></div>
-<div class="card cta-card"><div class="icon icon-lg">{icon("calendar")}</div><h3>Free Discovery Session</h3><p>30 minutes by video call · No obligation</p><p class="small" style="margin-top:8px">Email us a few lines about your project and we will suggest a time.</p>
-<a class="btn btn-primary" style="margin-top:18px;width:100%" href="{CALL}">Request a Call {icon("arrow")}</a>
+<div class="card cta-card"><div class="icon icon-lg">{icon("calendar")}</div><h3>Free Discovery Session</h3><p>30 minutes by video call · No obligation</p><p class="small" style="margin-top:8px">Pick a preferred day and time, and we will confirm by email within one business day.</p>
+<a class="btn btn-primary" style="margin-top:18px;width:100%" href="{CALL}">Book My Consultation {icon("arrow")}</a>
 <p class="small" style="margin-top:12px">Or write to <a href="mailto:{C['email']}">{C['email']}</a></p></div>
 </div></section>"""
     page("index.html", "Home",
@@ -444,6 +444,50 @@ def build_faq():
     page("faq.html", "FAQ", "Answers to common questions about working with Truquill Tech LLC: timelines, pricing, payments, code ownership, refunds and support.", body)
 
 
+def build_book():
+    opts = lambda xs: "".join(f"<option>{x}</option>" for x in xs)
+    body = f"""{page_head("Book a consultation", "Book your free consultation", "A free 30-minute video call to talk through your idea. No obligation, and a written quote afterwards if we are a good fit.")}
+<section class="page-body"><div class="container book-grid">
+<form class="card book-form" id="book-form" novalidate data-email="{C['email']}">
+<div class="form-row">
+<label>Full name *<input name="name" required autocomplete="name"></label>
+<label>Email address *<input name="email" type="email" required autocomplete="email"></label>
+</div>
+<div class="form-row">
+<label>Company or project name<input name="company" autocomplete="organization"></label>
+<label>What do you need? *<select name="service" required><option value="">Choose one</option>{opts(["Business website", "SaaS MVP", "Custom web application", "Payments & integrations", "Digital software product", "Hosting & maintenance", "Not sure yet"])}</select></label>
+</div>
+<div class="form-row">
+<label>Estimated budget<select name="budget"><option value="">Prefer not to say</option>{opts(["Under $1,000", "$1,000 to $3,000", "$3,000 to $7,500", "$7,500+"])}</select></label>
+<label>Preferred date<input name="date" type="date"></label>
+</div>
+<div class="form-row">
+<label>Preferred time<select name="time"><option value="">Any time</option>{opts(["Morning", "Afternoon", "Evening"])}</select></label>
+<label>Your time zone<input name="tz" id="tz-field" placeholder="e.g. America/Chicago"></label>
+</div>
+<label>Tell us about your project *<textarea name="message" rows="5" required placeholder="What do you want to build, who will use it, and any deadline?"></textarea></label>
+<p class="form-error" id="form-error" role="alert" hidden>Please fill in the required fields marked with *.</p>
+<button class="btn btn-primary" type="submit" style="width:100%">Book My Consultation {icon("arrow")}</button>
+<p class="muted small" style="margin:14px 0 0">When you press the button, your email app opens with this request ready to send to <a href="mailto:{C['email']}">{C['email']}</a>. This form does not store your information on our website. See our <a href="privacy.html">Privacy Policy</a>.</p>
+<div class="form-done" id="form-done" hidden>
+<div class="icon">{icon("mail")}</div>
+<h3>Almost done: press Send in your email app</h3>
+<p>Your email app should now be open with your request ready. Your booking is complete once you send that email. We will confirm a time within one business day.</p>
+<p>Email app did not open? Copy the message below and send it to <a href="mailto:{C['email']}">{C['email']}</a>.</p>
+<textarea id="form-copy" rows="8" readonly></textarea>
+<button class="btn btn-ghost btn-sm" type="button" id="copy-btn">Copy message</button>
+</div>
+</form>
+<aside>
+<div class="card cta-card"><div class="icon icon-lg">{icon("calendar")}</div><h3>Free Discovery Session</h3><p>30 minutes by video call · No obligation</p></div>
+<div class="card" style="margin-top:18px"><h3>What happens next</h3>
+<ol class="muted" style="padding-left:18px;margin:10px 0 0;font-size:.94rem"><li>We reply within 1 business day to confirm a time.</li><li>We meet on a video call and talk through your idea.</li><li>You receive a written scope and fixed quote. No obligation to proceed.</li></ol></div>
+<p class="muted small" style="margin-top:18px">Support hours: {C['hours']}.</p>
+</aside>
+</div></section>"""
+    page("book.html", "Book a Consultation", f"Book a free 30-minute consultation with {C['legal_short']} to discuss your website, SaaS or web application project.", body, active="")
+
+
 def build_contact():
     body = f"""{page_head("Contact", "Let's talk about your project", "Tell us what you want to build. We reply to every message within 1 business day.")}
 <section class="page-body"><div class="narrow">
@@ -497,7 +541,7 @@ def build_legal():
         f"This Privacy Policy explains how {L} (\"Truquill\", \"we\", \"us\") collects, uses and protects information when you use our website, our services and our software products.",
         [
             ("Information we collect", p(
-                "Information you give us: your name, email address, business name, project details and anything else you include when you contact us, request a quote or become a client.",
+                "Information you give us: your name, email address, business name, project details and anything else you include when you contact us, request a quote, book a consultation or become a client. Our consultation form does not store anything on our website or servers: it opens your own email app with your message ready, and we receive only the email you choose to send.",
                 "Account and billing information: if you subscribe to one of our software products or pay an invoice, we receive your name, email, billing address and payment status. Card details are entered directly with our payment processor, Stripe, and we do not see or store full card numbers.",
                 "Technical information: our servers automatically record basic technical data such as IP address, browser type and pages requested, for security and to keep our services running.")),
             ("How we use your information", "<p>We use your information to:</p>" + ul(
@@ -635,7 +679,7 @@ def build_extras():
         f.write(logo_full)
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {C['domain']}/sitemap.xml\n")
-    pages = [h for h, _ in NAV] + [h for h, _ in LEGAL]
+    pages = [h for h, _ in NAV] + ["book.html"] + [h for h, _ in LEGAL]
     urls = "".join(f"<url><loc>{C['domain']}/{'' if h == 'index.html' else h}</loc></url>" for h in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
@@ -647,5 +691,5 @@ def build_extras():
 if __name__ == "__main__":
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     build_home(); build_about(); build_services(); build_pricing()
-    build_faq(); build_contact(); build_legal(); build_extras()
+    build_faq(); build_contact(); build_book(); build_legal(); build_extras()
     print("Built site into", os.path.abspath(OUT))
