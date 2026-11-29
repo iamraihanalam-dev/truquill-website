@@ -27,6 +27,10 @@ MAIL = f"mailto:{C['email']}?subject=Project%20inquiry"
 CALL = "book.html"
 
 # ---------------------------------------------------------------- icons
+LI_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>'
+X_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg>'
+SOCIAL = {"linkedin_person": "https://www.linkedin.com/in/imraihanalam/", "x_person": "https://x.com/imraihanalam", "linkedin_company": "https://www.linkedin.com/company/truquill/"}
+
 ICON = {
     "code": '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
     "rocket": '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
@@ -108,6 +112,7 @@ def footer():
 <a class="logo" href="index.html">{LOGO_MARK}<span>truquill</span></a>
 <p class="muted small" style="margin:12px 0 0">SaaS and web software, designed, built and supported.</p>
 <span class="status"><span class="dot"></span>Now booking new projects</span>
+<div class="social-row" style="margin:0 0 18px"><a class="social" href="{SOCIAL['linkedin_company']}" target="_blank" rel="noopener">{LI_SVG}Truquill on LinkedIn</a></div>
 <div class="footer-contact"><small>Contact &amp; support</small>
 <a href="mailto:{C['email']}"><strong>{C['email']}</strong></a>
 <div class="muted small" style="margin-top:6px">Support hours: {C['hours_short']}<br>Response time: within 1 business day</div></div>
@@ -368,9 +373,10 @@ def build_about():
 <h2>How we work</h2>
 <div class="grid g2">{how_html}</div>
 <h2>Who runs Truquill</h2>
-<div class="card founder"><div class="avatar" aria-hidden="true">{initials}</div><div>
+<div class="card founder"><img class="avatar-img" src="assets/raihan-alam.jpg" alt="{C['founder']}, {C['founder_title']} of {C['legal_short']}" width="120" height="150"><div>
 <h3>{C['founder']}</h3><p class="role">{C['founder_title']}</p>
-<p>{C['founder'].split()[0]} leads Truquill's product design and engineering, building SaaS applications from first prototype to production, including the company's own software products.</p></div></div>
+<p>{C['founder'].split()[0]} leads Truquill's product design and engineering, building SaaS applications from first prototype to production, including the company's own software products.</p>
+<div class="social-row"><a class="social" href="{SOCIAL['linkedin_person']}" target="_blank" rel="noopener">{LI_SVG}Connect on LinkedIn</a><a class="social" href="{SOCIAL['x_person']}" target="_blank" rel="noopener">{X_SVG}Follow on X</a></div></div></div>
 <h2>Company details</h2>
 <div class="table-wrap"><table class="details">{rows_html}</table></div>
 <p class="muted small" style="margin-top:12px">Our team works remotely.</p>

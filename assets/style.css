@@ -368,3 +368,10 @@ html[data-theme="dark"] .grad { background-image: linear-gradient(95deg, #67e8f9
 .done-card p { display: flex; align-items: center; gap: 12px; margin: 10px 0; color: var(--text); }
 .done-card svg { width: 22px; height: 22px; color: var(--muted); flex: none; }
 .book-form { scroll-margin-top: 110px; }
+
+/* Founder photo + social links */
+.avatar-img { flex: none; width: 120px; height: 150px; object-fit: cover; object-position: center 25%; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.social-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.social { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .86rem; font-weight: 600; color: var(--ink); background: var(--bg-card); }
+.social:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+.social svg { width: 15px; height: 15px; }
