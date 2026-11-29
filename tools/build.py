@@ -107,7 +107,7 @@ def footer():
 <div>
 <a class="logo" href="index.html">{LOGO_MARK}<span>truquill</span></a>
 <p class="muted small" style="margin:12px 0 0">SaaS and web software, designed, built and supported.</p>
-<span class="status"><span class="dot"></span>Available for new projects</span>
+<span class="status"><span class="dot"></span>Now booking new projects</span>
 <div class="footer-contact"><small>Contact &amp; support</small>
 <a href="mailto:{C['email']}"><strong>{C['email']}</strong></a>
 <div class="muted small" style="margin-top:6px">Support hours: {C['hours_short']}<br>Response time: within 1 business day</div></div>
@@ -116,7 +116,6 @@ def footer():
 <div class="footer-col"><h4>Legal</h4><ul>{legal}</ul></div>
 </div>
 <div class="footer-bottom"><span><strong>{C['legal_short']}</strong>, registered in {C['state']}, USA.</span><span>{C['address']}</span></div>
-<div class="wordmark" aria-hidden="true">TRUQUILL</div>
 <p class="copyright">© <span data-year>2026</span> {C['legal_short']}. All rights reserved.</p>
 </div></footer>
 <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">{icon("up")}</button>"""
@@ -221,12 +220,12 @@ SERVICES = [
 
 PACKAGES = [
     # name, covers, price, timeline
-    ("Business Website", "Up to 5 pages, mobile-friendly design, contact details, legal pages, basic SEO and deployment", "$750", "1 to 3 weeks"),
-    ("Payments &amp; Integrations Add-On", "Stripe billing, login, email or a third-party API added to an existing application", "$600", "1 to 2 weeks"),
-    ("SaaS MVP", "Core features, user accounts, subscription billing, admin area and production deployment", "$2,500", "4 to 8 weeks"),
-    ("Custom Web Application", "Larger applications with multiple user roles, dashboards, integrations and reporting", "$4,000", "6 to 12 weeks"),
-    ("Digital Software Products", "Ready-made templates, scripts and tools. One-time purchase with instant download", "$29", "Instant download"),
-    ("Maintenance &amp; Support Plan", "Monitoring, updates, bug fixes and up to 5 hours of small changes each month", "$199 per month", "Ongoing"),
+    ("Business Website", "Up to 5 pages, mobile-friendly design, contact details, legal pages, basic SEO and deployment", "$890", "2 to 3 weeks"),
+    ("Payments &amp; Integrations Add-On", "Stripe billing, login, email or a third-party API added to an existing application", "$650", "1 to 2 weeks"),
+    ("SaaS MVP", "Core features, user accounts, subscription billing, admin area and production deployment", "$2,900", "5 to 8 weeks"),
+    ("Custom Web Application", "Larger applications with multiple user roles, dashboards, integrations and reporting", "$4,800", "8 to 12 weeks"),
+    ("Digital Software Products", "Ready-made templates, scripts and tools. One-time purchase with instant download", "$39", "Instant download"),
+    ("Care Plan", "Monitoring, updates, bug fixes and up to 4 hours of small changes each month", "$179 per month", "Cancel anytime"),
     ("Larger or Ongoing Projects", "Multi-phase builds or a dedicated monthly development retainer", "Custom quote", "Per project"),
 ]
 
@@ -236,7 +235,7 @@ HOME_FAQ = [
     ("How long does a project take?",
      "A business website usually takes 1 to 3 weeks. A SaaS MVP takes 4 to 8 weeks, and larger applications 6 to 12 weeks. Your written quote includes the timeline."),
     ("How much does it cost?",
-     "Projects start at $750 for a business website and $2,500 for a SaaS MVP. See the Pricing page for all packages. Every project is quoted in writing before you pay."),
+     "Projects start at $890 for a business website and $2,900 for a SaaS MVP. See the Pricing page for all packages. Every project is quoted in writing before you pay."),
     ("How do I pay?",
      "We send invoices in USD that you pay securely by card or bank payment through Stripe. Monthly plans are billed automatically through Stripe."),
     ("Who owns the code?",
@@ -293,7 +292,7 @@ def build_home():
 </div></section>
 
 <section id="problems" class="section-soft"><div class="container">
-<div class="section-head"><h2>Good ideas often <span class="hl">stall in the build.</span></h2><p>If you have tried to get software built before, some of this may sound familiar.</p></div>
+<div class="section-head"><h2>Why software projects <span class="hl">go wrong</span></h2><p>If you have tried to get software built before, some of this may sound familiar.</p></div>
 <div class="grid g2" style="max-width:860px;margin:0 auto">{prob_html}</div>
 <div class="callout">The idea is rarely the problem. The build process is. That is what we fix.</div>
 </div></section>
@@ -305,7 +304,7 @@ def build_home():
 </div></section>
 
 <section id="process" class="section-soft"><div class="container">
-<div class="section-head"><h2>From first call to <span class="hl">live software</span> in 4 steps</h2></div>
+<div class="section-head"><h2>How a Truquill <span class="hl">project runs</span></h2></div>
 <div class="steps">{steps_html}</div>
 <div class="center mt-32"><a class="btn btn-primary" href="{CALL}">Book a Free Discovery Call {icon("arrow")}</a></div>
 </div></section>
@@ -320,13 +319,13 @@ def build_home():
 </div></section>
 
 <section id="pricing" class="section-soft"><div class="container">
-<div class="section-head"><h2>Clear pricing, <span class="hl">agreed before we start.</span></h2><p>Every project is quoted in writing in USD. You approve the scope and pay a deposit before any work begins.</p></div>
+<div class="section-head"><h2>Fixed prices, <span class="hl">paid in three steps</span></h2><p>Every project is quoted in writing in USD and paid 40% / 40% / 20%, so you only pay more after you see progress.</p></div>
 <div class="grid g3">{price_html}</div>
 <div class="center mt-32"><a class="btn btn-ghost" href="pricing.html">View Full Pricing</a> <a class="btn btn-primary" href="contact.html">Start a Project {icon("arrow")}</a></div>
 </div></section>
 
 <section id="faq"><div class="narrow">
-<div class="section-head"><h2>Questions we hear <span class="hl">before every project</span></h2></div>
+<div class="section-head"><h2>Before you <span class="hl">hire us</span></h2></div>
 {faq(HOME_FAQ)}
 <div class="center mt-32"><a class="btn btn-ghost" href="faq.html">View All FAQs</a></div>
 </div></section>
@@ -346,10 +345,10 @@ def build_home():
 
 def build_about():
     how = [
-        ("Written scope first", "You get the plan, timeline and price in writing before any work or payment."),
-        ("Plain language", "We explain what we are building and why, without unnecessary jargon."),
-        ("Honest expectations", "We do not promise revenue or user numbers. We promise a clear plan, careful work and honest communication."),
-        ("Support after launch", "Technical support stays available as your product and business grow."),
+        ("Fixed price, no surprises", "Every project has a written scope and a fixed price. Changes are quoted before they happen."),
+        ("Working software early", "You see a clickable preview within the first weeks, not only at the end."),
+        ("Built to hand over", "Clean code, short documentation and full access, so you are never locked in."),
+        ("A long-term partner", "Our Care Plan keeps your software updated, secure and improving after launch."),
     ]
     how_html = "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in how)
     rows = [
@@ -376,7 +375,7 @@ def build_about():
 <h2>Company details</h2>
 <div class="table-wrap"><table class="details">{rows_html}</table></div>
 <p class="muted small" style="margin-top:12px">Our team works remotely.</p>
-<div style="margin-top:44px">{cta_box("Want to see if we are a fit?", "Book a free 30-minute discovery call. No obligation, written quote after.", foot='Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.')}</div>
+<div style="margin-top:44px">{cta_box("Let's see if Truquill fits your project", "Book a free 30-minute discovery call. No obligation, written quote after.", foot='Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.')}</div>
 </div></section>"""
     page("about.html", "About",
          f"About {C['legal_short']}, a {C['state']} software company that builds SaaS products, web applications and business websites.",
@@ -390,12 +389,12 @@ def build_services():
         "Business Websites": ["Up to 5 pages, mobile-friendly design", "Company details and contact page", "Privacy, terms and refund policy pages", "Basic SEO setup", "Hosting, domain and SSL setup"],
         "Payments & Integrations": ["Stripe one-time and subscription payments", "Secure authentication", "Transactional email setup", "Third-party API connections", "Webhooks and error handling"],
         "Digital Software Products": ["Ready-made templates, scripts and tools", "One-time purchase, no subscription", "Download link delivered by email after payment", "Setup instructions included", "Free bug-fix updates for the version you bought"],
-        "Hosting & Maintenance": ["Hosting, domain, DNS and SSL setup", "Uptime monitoring", "Security and dependency updates", "Bug fixes", "Up to 5 hours of small changes per month", "Email support during business hours"],
+        "Hosting & Maintenance": ["Hosting, domain, DNS and SSL setup", "Uptime monitoring", "Security and dependency updates", "Bug fixes", "Up to 4 hours of small changes per month", "Email support during business hours"],
     }
     price_for = {
-        "SaaS MVP Development": "From $2,500", "Custom Web Applications": "From $4,000",
-        "Business Websites": "From $750", "Payments & Integrations": "From $600",
-        "Digital Software Products": "From $29", "Hosting & Maintenance": "$199 per month",
+        "SaaS MVP Development": "From $2,900", "Custom Web Applications": "From $4,800",
+        "Business Websites": "From $890", "Payments & Integrations": "From $650",
+        "Digital Software Products": "From $39", "Hosting & Maintenance": "Care Plan, $179 per month",
     }
     cards = ""
     for i, t, d in SERVICES:
@@ -422,9 +421,9 @@ def build_pricing():
     billing = [
         ("Discovery call", "The 30-minute discovery call is free and carries no obligation."),
         ("Written scope and quote", "You receive the features, timeline and fixed price in writing."),
-        ("Approval and deposit", "Once you approve, we send an invoice for a deposit of 50% of the project price. Work starts after it is paid."),
-        ("Milestone or final payment", "The remaining balance is invoiced at the milestone or at launch, as stated in your quote. Larger projects can be split into milestones."),
-        ("Support plans", "Monthly plans are billed in advance through Stripe and can be cancelled with 30 days' notice."),
+        ("Approval and first payment", "Once you approve, we invoice 40% to start. The next 40% is due when you approve the working preview, and the final 20% at launch."),
+        ("Preview and launch payments", "You only pay the next part after you have seen and approved working software."),
+        ("Care Plan", "Billed monthly in advance through Stripe. Cancel anytime; it stops at the end of the current month."),
     ]
     billing_html = "".join(
         f'<div class="step"><div class="step-num">{n}</div><div class="card"><h3>{t}</h3><p>{d}</p></div></div>'
@@ -435,22 +434,22 @@ def build_pricing():
         ("What if I need something that is not listed?", "Contact us. We will scope it and quote it in writing."),
         ("Can I get a refund?", 'Yes, within the limits in our <a href="refund.html">Refund and Cancellation Policy</a>.'),
     ]
-    body = f"""{page_head("Pricing", "Pricing", "Every Truquill project is scoped in writing and quoted in USD. You approve the scope and pay a deposit before any work begins. The prices below are starting points; your final quote depends on scope and is always confirmed in writing before you pay.")}
+    body = f"""{page_head("Pricing", "Pricing", "Every Truquill project is scoped in writing and quoted in USD. You pay in three parts: 40% to start, 40% after you approve a working preview, and 20% at launch. The prices below are starting points; your final quote depends on scope and is always confirmed in writing before you pay.")}
 <section class="page-body"><div class="narrow prose">
 <h2>All packages</h2>
 <div class="table-wrap"><table><thead><tr><th>Package</th><th>What it covers</th><th>Starting from (USD)</th><th class="hide-sm">Typical timeline</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>What affects your quote</h2>
 <ul><li>The number of features, pages and user roles.</li><li>Integrations with payment providers or other software.</li><li>The amount of design work, data migration and testing needed.</li><li>Third-party costs, such as hosting, domains or paid APIs. These are paid by you directly to the provider and are not part of our fee.</li></ul>
-<h2>How billing works</h2>
+<h2>How payment works</h2>
 <div class="steps" style="margin:0">{billing_html}</div>
 <h2>Payment methods</h2>
 <p>All invoices are in USD and are paid by credit card, debit card or bank payment through Stripe. Payments are processed by Stripe, and {C['legal_short']} does not see or store your full card details. You receive a receipt for every payment at the email address on the invoice.</p>
-<h2>Pricing questions</h2>
+<h2>Common pricing questions</h2>
 {faq(qs)}
-<div style="margin-top:44px">{cta_box("Ready to scope your project?", "Book a free 30-minute discovery call. No obligation, written quote after.", foot='See our <a href="refund.html">Refund and Cancellation Policy</a> and <a href="terms.html">Terms of Service</a>.')}</div>
+<div style="margin-top:44px">{cta_box("Get a fixed quote for your project", "Book a free 30-minute discovery call. No obligation, written quote after.", foot='See our <a href="refund.html">Refund and Cancellation Policy</a> and <a href="terms.html">Terms of Service</a>.')}</div>
 </div></section>"""
     page("pricing.html", "Pricing",
-         "Truquill Tech LLC pricing: business websites from $750, SaaS MVPs from $2,500, custom web applications from $4,000 and support plans from $199 per month.",
+         "Truquill Tech LLC pricing: business websites from $890, SaaS MVPs from $2,900, custom web applications from $4,800 and Care Plans from $179 per month.",
          body)
 
 
@@ -460,13 +459,13 @@ def build_faq():
     ] + HOME_FAQ[1:] + [
         ("What technology do you use?", "We use modern, widely supported web technologies and choose the stack based on your project, so that other developers can maintain it in the future."),
         ("How do you handle my idea and data?", f'We keep your project details confidential and only use your data to deliver our services. We are happy to sign a simple NDA. See our <a href="privacy.html">Privacy Policy</a>.'),
-        ("Can I cancel or get a refund?", 'Yes, within the limits in our <a href="refund.html">Refund and Cancellation Policy</a>. For example, you can cancel within 7 days of paying a deposit for a full refund if work has not started.'),
+        ("Can I cancel or get a refund?", 'Yes, within the limits in our <a href="refund.html">Refund and Cancellation Policy</a>. For example, you can cancel within 10 days of your first payment for a full refund if work has not started.'),
         ("Do you guarantee results?", "We guarantee that we deliver what is in the written scope. We do not guarantee business results such as revenue or user numbers, because these depend on many factors outside our control."),
         ("How do I receive a digital product?", "After payment through Stripe, you receive an email with your receipt and download link. If anything goes wrong, email us and we will help within 1 business day."),
         ("Do you offer support after launch?", "Yes. You can choose a monthly Maintenance & Support Plan, or contact us for one-off fixes and improvements."),
         ("How quickly will you reply?", f"We reply to all messages within 1 business day. Our support hours are {C['hours']}."),
     ]
-    body = f"""{page_head("Frequently asked questions", "Questions we hear before every project", f'Everything you need to know about working with Truquill. Cannot find an answer? <a href="contact.html">Contact us</a> and we will reply within 1 business day.')}
+    body = f"""{page_head("Frequently asked questions", "Answers before you start", f'Everything you need to know about working with Truquill. Cannot find an answer? <a href="contact.html">Contact us</a> and we will reply within 1 business day.')}
 <section class="page-body"><div class="narrow">
 {faq(qs)}
 <div style="margin-top:44px">{cta_box("Still have questions?", "Book a free 30-minute discovery call or send us a message. We reply within 1 business day.", secondary=("Send a Message", "mailto:" + C["email"]))}</div>
@@ -606,7 +605,7 @@ def build_legal():
             ("Digital software products", p(
                 "Ready-made digital products, such as templates, scripts and tools, are sold for a one-time fee and delivered by download. Your purchase gives you a non-exclusive, non-transferable license to use the product for your own projects or your clients' projects. You may not resell, redistribute or share the product files themselves.")),
             ("Billing and payments", p(
-                "Prices are in USD. Project work is invoiced under a written quote, and work begins after the deposit is paid. Subscriptions and monthly plans are billed in advance. Payments are processed by Stripe; we do not store your full card details. Late or failed payments may result in paused work or suspended access.")),
+                "Prices are in USD. Project work is invoiced under a written quote, and work begins after the first payment is made. Subscriptions and monthly plans are billed in advance. Payments are processed by Stripe; we do not store your full card details. Late or failed payments may result in paused work or suspended access.")),
             ("Ownership of work", p(
                 "Once a project is paid in full, you own the custom code and deliverables we created specifically for you. We keep ownership of our pre-existing tools, libraries and know-how, and grant you a permanent license to use any of them included in your deliverables. Third-party and open-source components remain subject to their own licenses.")),
             ("Your responsibilities", p(
@@ -628,16 +627,16 @@ def build_legal():
         f"This policy explains how cancellations and refunds work for {L} services and software subscriptions. If your written agreement states different terms for your project, the agreement applies.",
         [
             ("1. Deposits and project work", ul(
-                "A deposit of 50% is due before work starts. It covers planning, setup time and reserved capacity.",
-                "<strong>Before work starts:</strong> you can cancel within 7 days of paying the deposit and receive a full refund, provided no work has begun.",
+                "Projects are paid 40% to start, 40% at preview approval and 20% at launch. The first payment covers planning, setup and reserved capacity.",
+                "<strong>Before work starts:</strong> you can cancel within 10 days of your first payment and receive a full refund, provided no work has begun.",
                 "<strong>After work starts:</strong> you can cancel at any time by written notice. You pay for work completed up to the date of cancellation, and any unused part of the deposit is refunded.",
                 "<strong>After delivery:</strong> once a milestone or the final project has been delivered and accepted, fees for it are non-refundable.")),
-            ("2. Our commitment if something is wrong", p(
-                "If a delivered item does not match the written scope, tell us within 14 days of delivery. We will fix it at no extra cost. If we cannot fix it, we will refund the fee for that item.")),
-            ("3. Monthly support plans", ul(
-                "Monthly plans are billed in advance.",
-                "You can cancel with 30 days' written notice. Billing stops at the end of the notice period.",
-                "Fees for a billing period that has already started are not refunded, and the service continues until the period ends.")),
+            ("2. If something is not right", p(
+                "If a delivered item does not match the written scope, tell us within 21 days of delivery. We will fix it at no extra cost. If we cannot fix it, we will refund the fee for that item.")),
+            ("3. Care Plan", ul(
+                "The Care Plan is billed monthly in advance.",
+                "You can cancel anytime by email. The plan stops at the end of the current month and you are not billed again.",
+                "The current month is not refunded, and the service continues until it ends.")),
             ("4. Software subscriptions", ul(
                 "You can cancel a subscription to our software products at any time from your account or by emailing us. Access continues until the end of the current paid period.",
                 "If you are not satisfied, you may request a full refund within 7 days of your first payment.",
