@@ -115,8 +115,7 @@ def footer():
 <div class="footer-col"><h4>Navigation</h4><ul>{nav}</ul></div>
 <div class="footer-col"><h4>Legal</h4><ul>{legal}</ul></div>
 </div>
-<div class="footer-bottom"><span><strong>{C['legal_short']}</strong>, registered in {C['state']}, USA.</span><span>{C['address']}</span></div>
-<p class="copyright">© <span data-year>2026</span> {C['legal_short']}. All rights reserved.</p>
+<div class="footer-bottom"><span><strong>{C['legal_short']}</strong> · {C['address']}</span><span>© <span data-year>2026</span> {C['legal_short']}. All rights reserved.</span></div>
 </div></footer>
 <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">{icon("up")}</button>"""
 
@@ -629,7 +628,7 @@ def build_legal():
             ("1. Deposits and project work", ul(
                 "Projects are paid 40% to start, 40% at preview approval and 20% at launch. The first payment covers planning, setup and reserved capacity.",
                 "<strong>Before work starts:</strong> you can cancel within 10 days of your first payment and receive a full refund, provided no work has begun.",
-                "<strong>After work starts:</strong> you can cancel at any time by written notice. You pay for work completed up to the date of cancellation, and any unused part of the deposit is refunded.",
+                "<strong>After work starts:</strong> you can cancel at any time by written notice. You pay for work completed up to the date of cancellation, and any unused part of your payments is refunded.",
                 "<strong>After delivery:</strong> once a milestone or the final project has been delivered and accepted, fees for it are non-refundable.")),
             ("2. If something is not right", p(
                 "If a delivered item does not match the written scope, tell us within 21 days of delivery. We will fix it at no extra cost. If we cannot fix it, we will refund the fee for that item.")),
