@@ -112,10 +112,10 @@ def footer():
 <a class="logo" href="index.html">{LOGO_MARK}<span>truquill</span></a>
 <p class="muted small" style="margin:12px 0 0">SaaS and web software, designed, built and supported.</p>
 <span class="status"><span class="dot"></span>Now booking new projects</span>
-<div class="social-row" style="margin:0 0 18px"><a class="social" href="{SOCIAL['linkedin_company']}" target="_blank" rel="noopener">{LI_SVG}Truquill on LinkedIn</a></div>
 <div class="footer-contact"><small>Contact &amp; support</small>
 <a href="mailto:{C['email']}"><strong>{C['email']}</strong></a>
 <div class="muted small" style="margin-top:6px">Support hours: {C['hours_short']}<br>Response time: within 1 business day</div></div>
+<div class="social-icons"><a class="social-icon" href="{SOCIAL['linkedin_company']}" target="_blank" rel="noopener" aria-label="Truquill on LinkedIn" title="Truquill on LinkedIn">{LI_SVG}</a></div>
 </div>
 <div class="footer-col"><h4>Navigation</h4><ul>{nav}</ul></div>
 <div class="footer-col"><h4>Legal</h4><ul>{legal}</ul></div>
