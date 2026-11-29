@@ -502,12 +502,12 @@ def build_book():
 </div>
 <label>Tell us about your project *<textarea name="message" rows="5" required placeholder="What do you want to build, who will use it, and any deadline?"></textarea></label>
 <p class="form-error" id="form-error" role="alert" hidden>Please fill in the required fields marked with *.</p>
-<p class="form-error" id="send-error" role="alert" hidden>Sorry, your request could not be sent. Please try again or email us at <a href="mailto:{C['email']}">{C['email']}</a>.</p>
+<p class="form-error" id="send-error" role="alert" hidden style="display:none">Sorry, your request could not be sent. Please try again or email us at <a href="mailto:{C['email']}">{C['email']}</a>.</p>
 <button class="btn btn-primary" type="submit" style="width:100%">Book My Consultation {icon("arrow")}</button>
-<p class="muted small" style="margin:14px 0 0">Your request is emailed directly to our team at {C['email']}. This form does not store your information on our website. See our <a href="privacy.html">Privacy Policy</a>.</p>
+<p class="muted small" style="margin:14px 0 0">This form does not send or store your information. To confirm a time, email us at <a href="mailto:{C['email']}">{C['email']}</a>. See our <a href="privacy.html">Privacy Policy</a>.</p>
 <div class="form-done" id="form-done" hidden>
-<div class="done-head">{icon("calendar")}<h2>You are scheduled!</h2></div>
-<p class="muted center">Thank you. Your request has been sent to our team. We will email you a calendar invitation within 1 business day.</p>
+<div class="done-head">{icon("calendar")}<h2>Thank you for your request!</h2></div>
+<p class="muted center">To confirm your consultation, please email <a href="mailto:{C['email']}">{C['email']}</a> with your preferred time. We reply within 1 business day with a calendar invitation.</p>
 <div class="done-card"><h3>Free Discovery Session</h3>
 <p>{icon("box")}<strong>{C['legal_short']}</strong></p>
 <p>{icon("calendar")}<strong id="done-when">-</strong></p>
@@ -578,7 +578,7 @@ def build_legal():
         f"This Privacy Policy explains how {L} (\"Truquill\", \"we\", \"us\") collects, uses and protects information when you use our website, our services and our software products.",
         [
             ("Information we collect", p(
-                "Information you give us: your name, email address, business name, project details and anything else you include when you contact us, request a quote, book a consultation or become a client. Our consultation form does not store anything on our website or servers: your request is delivered to our inbox by email through a form delivery service (FormSubmit).",
+                "Information you give us: your name, email address, business name, project details and anything else you include when you contact us, request a quote, book a consultation or become a client. Our consultation form does not send or store anything: the details you enter stay in your browser. To book, you email us directly.",
                 "Account and billing information: if you subscribe to one of our software products or pay an invoice, we receive your name, email, billing address and payment status. Card details are entered directly with our payment processor, Stripe, and we do not see or store full card numbers.",
                 "Technical information: our servers automatically record basic technical data such as IP address, browser type and pages requested, for security and to keep our services running.")),
             ("How we use your information", "<p>We use your information to:</p>" + ul(
